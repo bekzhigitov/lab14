@@ -1,0 +1,38 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+<h2>Оқу материалдарының тізімі</h2>
+
+<form method="get" class="filter-form">
+    <input type="text" name="search" placeholder="Атау бойынша іздеу">
+
+    <select name="subject">
+        <option value="">Барлық пәндер</option>
+        {% for subject in subjects %}
+            <option value="{{ subject.id }}">{{ subject.name }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Сүзгілеу</button>
+</form>
+
+<div class="grid">
+    {% for material in materials %}
+        <div class="card">
+            <h3>{{ material.title }}</h3>
+            <p><strong>Пән:</strong> {{ material.subject.name }}</p>
+            <p><strong>Автор:</strong> {{ material.author }}</p>
+
+            {% if material.is_available %}
+                <p class="available">Қолжетімді</p>
+            {% else %}
+                <p class="not-available">Қолжетімсіз</p>
+            {% endif %}
+
+            <a href="{% url 'material_detail' material.pk %}">Толығырақ</a>
+        </div>
+    {% empty %}
+        <p>Ешқандай материал табылмады.</p>
+    {% endfor %}
+</div>
+{% endblock %}

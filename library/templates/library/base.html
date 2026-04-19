@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оқу материалдарының кітапханасы</title>
+    <link rel="stylesheet" href="{% static 'library/css/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Оқу материалдарының кітапханасы</h1>
+            <nav>
+                <a href="{% url 'home' %}">Басты бет</a>
+                <a href="{% url 'material_list' %}">Материалдар</a>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'material_create' %}">Жаңа материал қосу</a>
+                    <span>Сәлем, {{ user.username }}</span>
+                    <a href="{% url 'logout' %}">Шығу</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Кіру</a>
+                    <a href="{% url 'register' %}">Тіркелу</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

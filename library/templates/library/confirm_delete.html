@@ -1,0 +1,14 @@
+{% extends 'library/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Өшіруді растау</h2>
+    <p>Сіз шынымен <strong>{{ material.title }}</strong> материалын өшіргіңіз келе ме?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn danger">Иә, өшіру</button>
+        <a href="{% url 'material_detail' material.pk %}" class="btn">Бас тарту</a>
+    </form>
+</div>
+{% endblock %}
